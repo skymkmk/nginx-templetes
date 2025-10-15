@@ -80,3 +80,8 @@ $RECYCLE.BIN/
 
 # Built Visual Studio Code Extensions
 *.vsix
+
+modules
+local-modules
+*.dpkg-dist
+
