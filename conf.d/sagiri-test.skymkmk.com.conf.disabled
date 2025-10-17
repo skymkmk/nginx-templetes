@@ -1,0 +1,45 @@
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name sagiri-test-tcp.skymkmk.com;
+    include cert/skymkmk.com.conf;
+    if ($too_early) {
+        return 425;
+    }
+    root /srv/sagiri-test.skymkmk.com/;
+    location / {
+        index tcp.html;
+    }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name sagiri-test-quic.skymkmk.com;
+    include cert/skymkmk.com.conf;
+    if ($too_early) {
+        return 425;
+    }
+    root /srv/sagiri-test.skymkmk.com/;
+    location / {
+        include universal-location.conf;
+        add_header Alt-Svc 'h3=":443"; ma=63072000; persist=1';
+        index tcp.html;
+    }
+}
+
+server {
+    listen 443 quic;
+    listen [::]:443 quic;
+    server_name sagiri-test-quic.skymkmk.com;
+    include cert/skymkmk.com.conf;
+    if ($too_early) {
+        return 425;
+    }
+    root /srv/sagiri-test.skymkmk.com/;
+    location / {
+        include universal-location.conf;
+        add_header Alt-Svc 'h3=":443"; ma=63072000; persist=1';
+        index quic.html;
+    }
+}
