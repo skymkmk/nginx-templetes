@@ -47,9 +47,9 @@ function cspFilter(r) {
         upstreamCSP = upstreamCSP[0];
     }
     if (upstreamCSP) {
-        let csps = upstreamCSP.split(';').map(v => v.trim()).filter(Boolean).filter(v => !/^(?:frame-ancestors|form-action)/i.test(v));
+        let csps = upstreamCSP.split(';').map(v => v.trim()).filter(Boolean).filter(v => !v.includes("frame-ancestors"));
         csps.push("frame-ancestors 'self'");
-        csps.push("form-action 'self'");
+        if (!csps.some(v => v.toLowerCase().startsWith("form-action"))) csps.push("form-action 'self'");
         if (!csps.some(v => v.toLowerCase().startsWith("object-src"))) csps.push("object-src 'none'");
         if (!csps.some(v => v.toLowerCase().startsWith("base-uri"))) csps.push("base-uri 'self'");
         if (!csps.some(v => v.toLowerCase().startsWith("upgrade-insecure-requests"))) csps.push("upgrade-insecure-requests");
